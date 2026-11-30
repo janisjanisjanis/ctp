@@ -1,0 +1,233 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>South China trip map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body, #map { height: 100%; margin: 0; }
+  body { font: 14px system-ui, sans-serif; }
+  .pin { border: 2px solid #fff; box-shadow: 0 0 0 1px #0006; box-sizing: border-box; }
+  .pin.stay { background: #b8371f; border-radius: 4px; }
+  .pin.sight { background: #1f6b58; border-radius: 50%; }
+  .pin.move { background: #b07a00; border: none; box-shadow: none; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .pin.stay.idea { background: #fff; border: 3px solid #b8371f; }
+  .pin.sight.idea { background: #fff; border: 3px solid #1f6b58; }
+  #info { position: absolute; z-index: 1000; top: 10px; right: 10px; background: #fff; padding: 6px 10px; border-radius: 6px;
+          box-shadow: 0 1px 4px #0005; max-width: 320px; }
+  #info b { font-weight: 600; }
+  #jump { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  #jump button { font: 12px system-ui, sans-serif; padding: 3px 8px; border-radius: 999px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  .pop .n { font-weight: 600; } .pop .m { color: #666; font-size: 12px; } .pop .l { font-size: 12.5px; margin-top: 4px; }
+</style></head><body>
+<div id="info"><b>South China, 5–19 Dec 2026</b><br>
+  <span style="color:#1f6b58">━</span> train · <span style="color:#b07a00">┅</span> car · <span style="color:#2f5fa7">━</span> metro ·
+  red = stays, green = see &amp; do, amber = stations; outlined = idea
+  <div id="jump"></div></div>
+<div id="map"></div>
+<script>
+var LOCAL_MAPS = [
+{ id: "foshan", tab: "Foshan", title: "Foshan & Shunde", dates: "Dec 5–7 · 3 people", city: "佛山",
+  transport: "Dec 5 arrival: DiDi from Baiyun Airport ~1 h, est. CNY 130–180 (~€18–25) per car (~CNY 45–60 (~€6–8) pp). Dec 6: hotel → Zumiao ~20 min by DiDi, est. CNY 25–35 (~€3–5) per car. Dec 7: hotel → Qinghui Garden ~40 min, est. CNY 70–90 (~€10–12); Shunde → Tianyuan Hotel in Guangzhou ~1 h, est. CNY 120–160 (~€16–22) (~CNY 40–55 (~€6–8) pp). The Guangfo metro from Zumiao also reaches Guangzhou.",
+  points: [
+    { n: "Vienna International Hotel (Green Plaza)", q: "维也纳国际酒店 季华西路129号 佛山", t: "stay", s: "booked", ll: [23.00525, 113.03409], note: "Booked Dec 5–7. Listed at Green Island Plaza, 129 Jihua West Rd; check the address in your booking." },
+    { n: "Zumiao temple", zh: "佛山祖庙", t: "sight", s: "idea", ll: [23.03163, 113.10809], note: "Lion dance and kung-fu shows; Wong Fei-hung and Ip Man halls. Dec 6." },
+    { n: "Lingnan Tiandi", zh: "岭南天地", t: "sight", s: "idea", ll: [23.03249, 113.11089], note: "Restored old streets and food, next to Zumiao. Dec 5 or 6 evening." },
+    { n: "Liang Garden", zh: "梁园", t: "sight", s: "idea", ll: [23.04062, 113.10763], note: "Classic Lingnan garden. Dec 6 option." },
+    { n: "Nanfeng Ancient Kiln", zh: "南风古灶", t: "sight", s: "idea", ll: [23.00674, 113.07180], note: "500-year-old dragon kilns, Shiwan pottery. Close to the hotel. Dec 6." },
+    { n: "Qinghui Garden", zh: "清晖园", t: "sight", s: "idea", ll: [22.8384, 113.2498], note: "Shunde garden; double-skin milk shops nearby in Daliang. Dec 7 morning." },
+    { n: "Fengjian Water Village", zh: "逢简水乡", t: "sight", s: "idea", ll: [22.8156, 113.1491], note: "Canals and stone bridges. Dec 7 alternative." },
+    { n: "Zumiao metro (Guangfo line)", zh: "祖庙站", t: "move", ll: [23.0261, 113.1100], note: "Metro to Guangzhou." }
+  ],
+  lines: [
+    { k: "car", pts: [[23.00525, 113.03409], [23.00674, 113.07180], [23.03163, 113.10809]] },
+    { k: "car", pts: [[23.00525, 113.03409], [22.8384, 113.2498]] }
+  ] },
+
+{ id: "guangzhou", tab: "Guangzhou", title: "Guangzhou", dates: "Dec 7–8 · Dec 10–13 · 3 people", city: "广州",
+  transport: "The metro covers everything (CNY 2–8 (~€0.30–1.10) pp a ride). DiDi is cheap for 3: short rides in Tianhe est. CNY 15–30 (~€2–4) per car. Tianyuan → Guangzhou East ~15 min by DiDi (Dec 8). Tianyuan → Guangzhou South ~45–60 min by metro or ~40 min by DiDi, est. CNY 70–90 (~€10–12) per car (Dec 13). Stadium: Huangcun metro, a few stops east; after events use the metro, taxis are scarce.",
+  points: [
+    { n: "Tianyuan Hotel (Tianhe Park)", t: "stay", s: "booked", a: true, ll: [23.1270, 113.3640], q: "Tianyuan Hotel Guangzhou Financial City Tianhe Park", note: "Booked Dec 7–8 and Dec 10–13. Check the address in your booking." },
+    { n: "Guangdong Olympic Sports Center", zh: "广东奥林匹克体育中心", t: "sight", s: "plan", ll: [23.14247, 113.40603], note: "Your events, Dec 10 and Dec 12." },
+    { n: "Canton Tower", zh: "广州塔", t: "sight", s: "idea", ll: [23.10901, 113.31915], note: "Dec 7 evening, with the river cruise." },
+    { n: "Pearl River night cruise (Tianzi Pier)", zh: "天字码头", t: "sight", s: "idea", ll: [23.11782, 113.26703], note: "Evening cruises ~1–1.5 h. Dec 7." },
+    { n: "Chen Clan Academy", zh: "陈家祠", t: "sight", s: "idea", ll: [23.12983, 113.24013], note: "Carved clan hall. Dec 11." },
+    { n: "Liwan Lake Park", zh: "荔湾湖公园", t: "sight", s: "idea", ll: [23.12423, 113.22664], note: "Morning amateur music clubs. Dec 11." },
+    { n: "Panxi Restaurant", zh: "泮溪酒家", t: "sight", s: "idea", ll: [23.12400, 113.23072], note: "Classic dim sum. Dec 11 breakfast." },
+    { n: "Yongqing Fang & Enning Road", zh: "永庆坊", t: "sight", s: "idea", ll: [23.11750, 113.23290], note: "Arcade streets, Cantonese Opera Art Museum. Dec 11." },
+    { n: "Shamian Island", zh: "沙面", t: "sight", s: "idea", ll: [23.1094, 113.2394], note: "Colonial-era island. Dec 11 afternoon." },
+    { n: "Dongshankou", zh: "东山口", t: "sight", s: "idea", ll: [23.1271, 113.2909], note: "Red-brick villas and cafés. Dec 12 option." },
+    { n: "Baiyun Mountain", zh: "白云山", t: "sight", s: "idea", ll: [23.16700, 113.29260], note: "Cable car up, walk down. Dec 12 option." },
+    { n: "Xiaozhou Village", zh: "小洲村", t: "sight", s: "idea", ll: [23.06205, 113.35014], note: "Oyster-shell walls, artists' village. Dec 12 option." },
+    { n: "Tianhe Park metro", zh: "天河公园站", t: "move", ll: [23.12733, 113.35841], note: "Your nearest metro." },
+    { n: "Guangzhou East station", zh: "广州东站", t: "move", ll: [23.15254, 113.31944], note: "Trains to Hong Kong, Dec 8." },
+    { n: "Guangzhou South station", zh: "广州南站", t: "move", ll: [22.9914, 113.2640], note: "Train to Yangshuo, Dec 13." },
+    { n: "Huangcun metro", zh: "黄村站", t: "move", ll: [23.12186, 113.40543], note: "Nearest metro to the stadium." }
+  ],
+  lines: [
+    { k: "metro", pts: [[23.12733, 113.35841], [23.12186, 113.40543]] },
+    { k: "car", pts: [[23.1270, 113.3640], [23.15254, 113.31944]] },
+    { k: "metro", pts: [[23.12733, 113.35841], [23.1271, 113.2909], [23.12983, 113.24013]] },
+    { k: "metro", pts: [[23.12733, 113.35841], [22.9914, 113.2640]] },
+    { k: "boat", pts: [[23.11782, 113.26703], [23.10901, 113.31915]] }
+  ] },
+
+{ id: "hongkong", tab: "Hong Kong", title: "Hong Kong", dates: "Dec 8–10 · 3 people", city: "香港",
+  transport: "Use an Octopus card or tap a contactless card at MTR gates. West Kowloon station → hotel: 15–20 min walk or taxi ~HKD 40–60 (~€5–7) per car. Star Ferry ~HKD 5 (~€0.60) pp. Dragon's Back: MTR to Shau Kei Wan, then bus 9 to To Tei Wan (~20 min). Happy Valley: tram, or MTR to Causeway Bay + 10 min walk. Lantau / Big Buddha (alternative, off this map): MTR to Tung Chung, then the Ngong Ping 360 cable car.",
+  points: [
+    { n: "The Cityview", t: "stay", s: "idea", ll: [22.31378, 114.17169], q: "The Cityview Hotel 23 Waterloo Road Yau Ma Tei", note: "Top pick. ~5 min to Yau Ma Tei MTR." },
+    { n: "Prudential Hotel", t: "stay", s: "idea", ll: [22.30440, 114.17194], q: "Prudential Hotel 222 Nathan Road Jordan", note: "Above Jordan MTR." },
+    { n: "Temple Street Night Market", zh: "廟街", t: "sight", s: "idea", ll: [22.30423, 114.16969], note: "Evening market, sing-song parlours, claypot rice. Dec 8." },
+    { n: "Avenue of Stars (Symphony of Lights)", zh: "星光大道", t: "sight", s: "idea", ll: [22.29415, 114.17579], note: "Harbour light show at 20:00. Dec 8." },
+    { n: "M+ museum", t: "sight", s: "idea", ll: [22.30100, 114.15914], note: "Closed Mondays. Dec 10 morning." },
+    { n: "Hong Kong Palace Museum", zh: "香港故宮文化博物館", t: "sight", s: "idea", ll: [22.30158, 114.15622], note: "Closed Tuesdays. Dec 10 morning." },
+    { n: "The Peak", zh: "山頂", t: "sight", s: "idea", ll: [22.2715, 114.1498], note: "City view. Dec 10 option." },
+    { n: "Happy Valley Racecourse", zh: "跑馬地馬場", t: "sight", s: "idea", ll: [22.27260, 114.18064], note: "Wednesday night races, Dec 9. Entry ~HKD 10 (~€1) pp." },
+    { n: "Dragon's Back", zh: "龍脊", t: "sight", s: "idea", ll: [22.23926, 114.24199], note: "Half-day ridge hike. Dec 9 morning." },
+    { n: "Big Wave Bay", zh: "大浪灣", t: "sight", s: "idea", ll: [22.24645, 114.24682], note: "End of the hike; beach cafés, bus or taxi back." },
+    { n: "West Kowloon station", zh: "香港西九龍站", t: "move", ll: [22.30623, 114.16621], note: "High-speed trains to and from Guangzhou." },
+    { n: "Jordan MTR", zh: "佐敦站", t: "move", ll: [22.3049, 114.1718], note: "Tsuen Wan line to Central." },
+    { n: "Star Ferry (Tsim Sha Tsui)", zh: "天星小輪", t: "move", ll: [22.29354, 114.16799], note: "Ferry to Central, 10 min." },
+    { n: "Star Ferry (Central)", t: "move", ll: [22.2872, 114.1611], note: "" },
+    { n: "Peak Tram (Garden Road)", zh: "山頂纜車", t: "move", ll: [22.27770, 114.15936], note: "Tram up to the Peak." },
+    { n: "Shau Kei Wan MTR", zh: "筲箕灣站", t: "move", ll: [22.2789, 114.2289], note: "Bus 9 to the Dragon's Back trailhead." },
+    { n: "To Tei Wan bus stop", zh: "土地灣", t: "move", ll: [22.22683, 114.23984], note: "Dragon's Back trailhead." }
+  ],
+  lines: [
+    { k: "walk", pts: [[22.30623, 114.16621], [22.3049, 114.1718], [22.31378, 114.17169]] },
+    { k: "metro", pts: [[22.3129, 114.1707], [22.3049, 114.1718], [22.2975, 114.1722], [22.2795, 114.1650], [22.2820, 114.1580]] },
+    { k: "metro", pts: [[22.2795, 114.1650], [22.2803, 114.1838], [22.2912, 114.2005], [22.2880, 114.2096], [22.2789, 114.2289]] },
+    { k: "car", pts: [[22.2789, 114.2289], [22.22683, 114.23984]] },
+    { k: "walk", pts: [[22.22683, 114.23984], [22.23926, 114.24199], [22.24645, 114.24682]] },
+    { k: "boat", pts: [[22.29354, 114.16799], [22.2872, 114.1611]] },
+    { k: "rail", pts: [[22.27770, 114.15936], [22.2715, 114.1498]] }
+  ] },
+
+{ id: "yangshuo", tab: "Yangshuo", title: "Yangshuo & Xingping", dates: "Dec 13–14 · 5 people", city: "阳朔",
+  transport: "Yangshuo station → Xiatangzhai ~50 min, est. CNY 120–150 (~€16–21) per car (~CNY 25–30 (~€4) pp for 5); take a 6-seat DiDi or 2 cars. Bikes and e-bikes from the hotel or next door, CNY 20–50 (~€3–7) per bike. Xiatangzhai → Xingping ~50–60 min by car. Xingping → Yangshuo station ~15–20 min.",
+  points: [
+    { n: "Yueshanyueshui Vacation Apartment", t: "stay", s: "idea", a: true, ll: [24.7768, 110.4331], q: "Yueshanyueshui Vacation Apartment Xiatangzhai Yangshuo", note: "Top pick. Xiatangzhai 102, on the Yulong River." },
+    { n: "Liangsu Yulong River (Xiatang Wharf)", t: "stay", s: "idea", a: true, ll: [24.7780, 110.4352], q: "Liangsu Yulong River Xiatang Wharf Yangshuo", note: "Backup; free bicycles." },
+    { n: "Yangshuo Village Inn", t: "stay", s: "idea", ll: [24.72274, 110.47456], q: "Yangshuo Village Inn Moon Hill", note: "Free bikes, next to Moon Hill." },
+    { n: "This Old Place Li-River Inn", t: "stay", s: "idea", a: true, ll: [24.9190, 110.5310], q: "This Old Place Li-River Inn Xingping", note: "Xingping option if you skip cycling." },
+    { n: "Yulong Bridge", zh: "遇龙桥", t: "sight", s: "idea", ll: [24.8121, 110.3939], note: "Top of the ride; raft back down. Dec 13." },
+    { n: "Jiuxian village", zh: "旧县村", t: "sight", s: "idea", ll: [24.78850, 110.42641], note: "Old village on the bike route." },
+    { n: "Gongnong Bridge", zh: "工农桥", t: "sight", s: "idea", ll: [24.73733, 110.48638], note: "End of the Yulong raft route." },
+    { n: "Moon Hill", zh: "月亮山", t: "sight", s: "idea", ll: [24.72810, 110.46773], note: "Sunset climb, ~30 min up." },
+    { n: "West Street", zh: "西街", t: "sight", s: "idea", ll: [24.77817, 110.49046], note: "Evening walk, beer fish." },
+    { n: "Xingping old town", zh: "兴坪古镇", t: "sight", s: "idea", ll: [24.9176, 110.5340], note: "Dec 14 morning." },
+    { n: "Li River raft (20-yuan view)", zh: "20元人民币背景", t: "sight", s: "idea", ll: [24.92454, 110.51739], note: "Bamboo raft from Xingping. Dec 14." },
+    { n: "Laozhai Hill", zh: "老寨山", t: "sight", s: "idea", ll: [24.91773, 110.52050], note: "Short steep climb, big view." },
+    { n: "Xianggong Hill", zh: "相公山", t: "sight", s: "idea", ll: [24.92583, 110.47904], note: "Sunrise viewpoint, optional." },
+    { n: "Yangshuo station", zh: "阳朔站", t: "move", ll: [24.96361, 110.56336], note: "High-speed trains: arrive Dec 13, leave Dec 14." }
+  ],
+  lines: [
+    { k: "car", pts: [[24.96361, 110.56336], [24.7768, 110.4331]] },
+    { k: "bike", pts: [[24.7768, 110.4331], [24.78850, 110.42641], [24.8121, 110.3939]] },
+    { k: "boat", pts: [[24.8121, 110.3939], [24.78850, 110.42641], [24.7768, 110.4331], [24.73733, 110.48638]] },
+    { k: "car", pts: [[24.7768, 110.4331], [24.9176, 110.5340]] },
+    { k: "boat", pts: [[24.9176, 110.5340], [24.92454, 110.51739]] },
+    { k: "car", pts: [[24.9176, 110.5340], [24.96361, 110.56336]] }
+  ] },
+
+{ id: "chenzhou", tab: "Chenzhou", title: "Chenzhou & Dongjiang Lake", dates: "Dec 14–16 · 5 people", city: "郴州",
+  transport: "There is no useful public transport to the sights. Book a 7-seat car with driver through the host or Trip.com, est. CNY 500–700 (~€69–96) for a full day (~CNY 100–140 (~€14–19) pp). Chenzhou West → Xiaodongjiang ~1 h. Dongjiang Lake boat, route A ~CNY 85 (~€12) pp.",
+  points: [
+    { n: "Dongjiang Yue Homestay", zh: "东江·悦民宿", t: "stay", s: "idea", a: true, ll: [25.88400, 113.30000], note: "Top pick: whole villa for 5, Dec 14–16." },
+    { n: "Dongjiang Lake Suman Homestay", zh: "东江湖涑漫民宿", t: "stay", s: "idea", a: true, ll: [25.87500, 113.30300], note: "Next to the lake visitor centre." },
+    { n: "Chenzhou International Hotel", zh: "郴州国际大酒店", t: "stay", s: "idea", a: true, ll: [25.7930, 113.0150], note: "City option for Dec 14." },
+    { n: "Xiaodongjiang", zh: "小东江", t: "sight", s: "idea", a: true, ll: [25.88800, 113.29500], note: "Morning mist 06:30–08:30, Dec 15 and 16." },
+    { n: "Dongjiang Lake boat pier", zh: "东江湖", t: "sight", s: "idea", a: true, ll: [25.87000, 113.31500], note: "Boat route A ~CNY 85 (~€12) pp. Dec 15." },
+    { n: "Longjing Canyon", zh: "龙景峡谷", t: "sight", s: "idea", a: true, ll: [25.84000, 113.36000], note: "Canyon walk with glass bridge." },
+    { n: "Doushuai Island", zh: "兜率岛", t: "sight", s: "idea", a: true, ll: [25.82000, 113.38000], note: "Island with a cave, by boat." },
+    { n: "Gaoyiling", zh: "高椅岭", t: "sight", s: "idea", ll: [25.96995, 113.16372], note: "Red Danxia cliffs, 2–3 h walk. Dec 15 afternoon." },
+    { n: "Suxianling", zh: "苏仙岭", t: "sight", s: "idea", ll: [25.81230, 113.04832], note: "City mountain with temples and a cable car. Dec 16." },
+    { n: "Chenzhou West station", zh: "郴州西站", t: "move", ll: [25.7389, 112.9638], note: "Arrive Dec 14, leave Dec 16." }
+  ],
+  lines: [
+    { k: "car", pts: [[25.7389, 112.9638], [25.88400, 113.30000]] },
+    { k: "car", pts: [[25.88400, 113.30000], [25.96995, 113.16372]] },
+    { k: "boat", pts: [[25.87000, 113.31500], [25.84000, 113.36000], [25.82000, 113.38000]] },
+    { k: "car", pts: [[25.88400, 113.30000], [25.81230, 113.04832], [25.7389, 112.9638]] }
+  ] },
+
+{ id: "qingyuan", tab: "Qingyuan", title: "Qingyuan → airport", dates: "Dec 16–18 · 5 people · airport Dec 18–19 · 3 people", city: "清远",
+  transport: "Dec 16: Qingyuan station → hotel by 6-seat DiDi or 2 taxis. Dec 17: car with driver for the day, est. CNY 500–700 (~€69–96) (~CNY 100–140 (~€14–19) pp). Dec 18: 6-seat DiDi back to Tianhe for the luggage, ~1 h, est. CNY 170–220 (~€23–30) per car (~CNY 35–45 (~€5–6) pp). Dec 19 (3 people): pre-booked taxi Tianhe → airport at 04:30, ~40 min, est. CNY 100–130 (~€14–18) per car. The intercity line on the map (Yinzhan → Huadu → Airport North) is only needed if you go to an airport hotel straight from Xinyinzhan. Dec 19: flight 07:35, be at the terminal ~05:15.",
+  points: [
+    { n: "Sheraton Qingyuan Lion Lake Resort", zh: "清远狮子湖喜来登度假酒店", t: "stay", s: "idea", a: true, ll: [23.63766, 113.01139], note: "Dec 16 pick." },
+    { n: "Lilac Garden Hotel", t: "stay", s: "idea", a: true, ll: [23.68538, 113.05782], q: "Lilac Garden Hotel Qingyuan Beijiang", note: "Dec 16 alternative, by the river." },
+    { n: "Xinyinzhan Hot Spring Resort", zh: "新银盏温泉度假村", t: "stay", s: "idea", a: true, ll: [23.55542, 113.12410], note: "Dec 17 pick; hot springs included." },
+    { n: "Holiday Inn Express Baiyun Airport T2", t: "stay", s: "idea", a: true, ll: [23.4080, 113.2900], q: "Holiday Inn Express Guangzhou Baiyun Airport T2", note: "Dec 18 pick for 3. Confirm the early shuttle." },
+    { n: "Pullman Guangzhou Baiyun Airport", t: "stay", s: "idea", a: true, ll: [23.3870, 113.3060], q: "Pullman Guangzhou Baiyun Airport", note: "Closest to the terminals; pricier." },
+    { n: "Gulong Gorge", zh: "古龙峡", t: "sight", s: "idea", ll: [23.78263, 112.95310], note: "Glass bridge and waterfall trail. Dec 17." },
+    { n: "Feixia", zh: "飞霞山", t: "sight", s: "idea", a: true, ll: [23.72560, 113.17555], note: "Taoist temples, Beijiang boat. Optional." },
+    { n: "Beijiang river promenade", zh: "北江", t: "sight", s: "idea", a: true, ll: [23.68500, 113.05600], note: "Evening walk, Dec 16." },
+    { n: "Qingyuan station", zh: "清远站", t: "move", ll: [23.69668, 113.12914], note: "High-speed train from Chenzhou, Dec 16." },
+    { n: "Yinzhan station", zh: "银盏站", t: "move", ll: [23.55200, 113.12474], note: "Intercity trains, 370 m from the resort." },
+    { n: "Huadu station", zh: "花都站", t: "move", ll: [23.37970, 113.19713], note: "Change to the East Ring intercity." },
+    { n: "Baiyun Airport (T2, Airport North station)", zh: "白云机场北站", t: "move", ll: [23.3973, 113.3005], note: "Flight 07:35 on Dec 19." }
+  ],
+  lines: [
+    { k: "car", pts: [[23.69668, 113.12914], [23.63766, 113.01139]] },
+    { k: "car", pts: [[23.63766, 113.01139], [23.78263, 112.95310], [23.55542, 113.12410]] },
+    { k: "rail", pts: [[23.55200, 113.12474], [23.37970, 113.19713], [23.3973, 113.3005]] },
+    { k: "car", pts: [[23.3973, 113.3005], [23.4080, 113.2850]] }
+  ] }
+];
+var TRIP_ROUTE = [
+  { d: "Dec 5", m: "car", t: "Baiyun Airport → Foshan hotel, ~1 h", p: [[23.3925, 113.2989], [23.00525, 113.03409]] },
+  { d: "Dec 7", m: "car", t: "Foshan → Qinghui Garden (Shunde) → Tianyuan Hotel", p: [[23.00525, 113.03409], [22.8384, 113.2498], [23.1270, 113.3640]] },
+  { d: "Dec 8", m: "rail", t: "Guangzhou East → Hong Kong West Kowloon, ~1–2 h", p: [[23.1270, 113.3640], [23.15254, 113.31944], [22.5367, 114.0533], [22.30623, 114.16621]] },
+  { d: "Dec 10", m: "rail", t: "Hong Kong West Kowloon → Guangzhou East, then Tianyuan Hotel", p: [[22.30623, 114.16621], [22.5367, 114.0533], [23.15254, 113.31944], [23.1270, 113.3640]] },
+  { d: "Dec 13", m: "metro", t: "Tianyuan Hotel → Guangzhou South, 45–60 min", p: [[23.1270, 113.3640], [22.9914, 113.2640]] },
+  { d: "Dec 13", m: "rail", t: "Guangzhou South → Yangshuo, ~2–2.5 h", p: [[22.9914, 113.2640], [23.0500, 112.4700], [24.4000, 111.5500], [24.96361, 110.56336]] },
+  { d: "Dec 13", m: "car", t: "Yangshuo station → Xiatangzhai, ~50 min", p: [[24.96361, 110.56336], [24.7768, 110.4331]] },
+  { d: "Dec 14", m: "car", t: "Xiatangzhai → Xingping → Yangshuo station", p: [[24.7768, 110.4331], [24.9176, 110.5340], [24.96361, 110.56336]] },
+  { d: "Dec 14", m: "rail", dash: true, t: "Yangshuo → Chenzhou West, 3.5–5 h with a change (via Hengyang East shown; via Guangzhou South also possible)", p: [[24.96361, 110.56336], [25.2700, 110.2900], [26.4200, 111.6100], [26.9200, 112.6600], [25.7389, 112.9638]] },
+  { d: "Dec 14", m: "car", t: "Chenzhou West → Xiaodongjiang villa, ~1 h", p: [[25.7389, 112.9638], [25.88400, 113.30000]] },
+  { d: "Dec 15", m: "car", t: "Villa → Dongjiang Lake → Gaoyiling → villa (driver)", p: [[25.88400, 113.30000], [25.87000, 113.31500], [25.96995, 113.16372], [25.88400, 113.30000]] },
+  { d: "Dec 16", m: "car", t: "Villa → Suxianling → Chenzhou West", p: [[25.88400, 113.30000], [25.81230, 113.04832], [25.7389, 112.9638]] },
+  { d: "Dec 16", m: "rail", t: "Chenzhou West → Qingyuan, ~1–1.5 h", p: [[25.7389, 112.9638], [24.8100, 113.6000], [23.69668, 113.12914]] },
+  { d: "Dec 16", m: "car", t: "Qingyuan station → Sheraton Lion Lake", p: [[23.69668, 113.12914], [23.63766, 113.01139]] },
+  { d: "Dec 17", m: "car", t: "Sheraton → Gulong Gorge → Xinyinzhan (driver)", p: [[23.63766, 113.01139], [23.78263, 112.95310], [23.55542, 113.12410]] },
+  { d: "Dec 18", m: "car", t: "Xinyinzhan → Tianhe to collect the luggage, ~1 h", p: [[23.55542, 113.12410], [23.1270, 113.3640]] },
+  { d: "Dec 19", m: "car", t: "Tianhe → Baiyun Airport at 04:30, ~40 min", p: [[23.1270, 113.3640], [23.3925, 113.2989]] }
+];
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  const map = L.map('map');
+  // keyless tile servers that accept pages opened from disk; switch with the control if one stops working
+  const osm = '&copy; OpenStreetMap contributors';
+  const layers = {
+    'OSM (German style)': L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {maxZoom: 19, attribution: osm}),
+    'OpenTopoMap': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {maxZoom: 17, attribution: osm + ', SRTM | &copy; OpenTopoMap (CC-BY-SA)'}),
+  };
+  layers['OSM (German style)'].addTo(map);
+  const over = { 'Route': L.layerGroup().addTo(map), 'Stays': L.layerGroup().addTo(map), 'See & do': L.layerGroup().addTo(map), 'Stations & piers': L.layerGroup().addTo(map) };
+  L.control.layers(layers, over, {position: 'bottomright', collapsed: false}).addTo(map);
+  const col = { rail: '#1f6b58', car: '#b07a00', metro: '#2f5fa7' };
+  const all = L.latLngBounds([]);
+  TRIP_ROUTE.forEach(leg => {
+    const o = { color: col[leg.m] || '#333', weight: leg.m === 'rail' ? 5 : 4, opacity: 0.85 };
+    if (leg.m === 'car') o.dashArray = '2 8';
+    if (leg.dash) o.dashArray = '12 8';
+    L.polyline(leg.p, o).bindTooltip('<b>' + esc(leg.d) + '</b> · ' + esc(leg.t), {sticky: true}).addTo(over['Route']);
+    leg.p.forEach(q => all.extend(q));
+  });
+  const groupOf = { stay: 'Stays', sight: 'See & do', move: 'Stations & piers' };
+  const seen = {};
+  LOCAL_MAPS.forEach(m => m.points.forEach(p => {
+    const key = p.n + '|' + p.ll.join(','); if (seen[key]) return; seen[key] = 1;
+    const idea = p.t !== 'move' && p.s === 'idea', size = p.t === 'stay' ? 20 : 15;
+    const q = p.q || ((p.zh || p.n) + ' ' + m.city);
+    const st = p.s === 'booked' ? ' · <b>Booked</b>' : p.s === 'plan' ? ' · <b>Planned</b>' : '';
+    const html = '<div class="pop"><div class="n">' + esc(p.n) + (p.a ? ' ≈' : '') + (p.zh ? ' ' + esc(p.zh) : '') + '</div><div class="m">' + esc(m.title) + st + '</div>' +
+      (p.note ? '<div>' + esc(p.note) + '</div>' : '') +
+      '<div class="l"><a href="https://uri.amap.com/search?keyword=' + encodeURIComponent(q) + '" target="_blank">Open in Amap</a></div></div>';
+    L.marker(p.ll, {icon: L.divIcon({className: 'pin ' + p.t + (idea ? ' idea' : ''), iconSize: [size, size]}), riseOnHover: true})
+      .bindTooltip(esc(p.n)).bindPopup(html).addTo(over[groupOf[p.t]]);
+  }));
+  map.fitBounds(all, {padding: [30, 30]});
+  const jump = document.getElementById('jump');
+  const add = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; jump.appendChild(b); };
+  add('Whole trip', () => map.fitBounds(all, {padding: [30, 30]}));
+  LOCAL_MAPS.forEach(m => add(m.tab, () => map.fitBounds(L.latLngBounds(m.points.map(p => p.ll)), {padding: [30, 30], maxZoom: 14})));
+</script></body></html>
