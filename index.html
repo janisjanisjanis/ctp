@@ -20,7 +20,7 @@
   .pop .n { font-weight: 600; } .pop .m { color: #666; font-size: 12px; } .pop .l { font-size: 12.5px; margin-top: 4px; }
 </style></head><body>
 <div id="info"><b>South China, 5–19 Dec 2026</b><br>
-  <span style="color:#1f6b58">━</span> train · <span style="color:#b07a00">┅</span> car · <span style="color:#2f5fa7">━</span> metro ·
+  <span style="color:#1f6b58">━</span> train · <span style="color:#b07a00">┅</span> car · <span style="color:#2f5fa7">━</span> metro · <span style="color:#2a7f96">┅</span> ferry · <span style="color:#b8371f">┄</span> hike ·
   red = stays, green = see &amp; do, amber = stations; outlined = idea
   <div id="jump"></div></div>
 <div id="map"></div>
@@ -47,7 +47,7 @@ var LOCAL_MAPS = [
   transport: "The metro covers everything (CNY 2–8 (~€0.30–1.10) pp a ride). DiDi is cheap for 3: short rides in Tianhe est. CNY 15–30 (~€2–4) per car. Tianyuan → Guangzhou East ~15 min by DiDi (Dec 8). Tianyuan → Guangzhou South ~45–60 min by metro or ~40 min by DiDi, est. CNY 70–90 (~€10–12) per car (Dec 13). Stadium: Huangcun metro, a few stops east; after events use the metro, taxis are scarce.",
   points: [
     { n: "Tianyuan Hotel (Tianhe Park)", t: "stay", s: "booked", a: true, ll: [23.1270, 113.3640], q: "Tianyuan Hotel Guangzhou Financial City Tianhe Park", note: "Booked Dec 7–8 and Dec 10–13. Check the address in your booking." },
-    { n: "Guangdong Olympic Sports Center", zh: "广东奥林匹克体育中心", t: "sight", s: "plan", ll: [23.14247, 113.40603], note: "Your events, Dec 10 and Dec 12." },
+    { n: "Guangdong Olympic Sports Center", zh: "广东奥林匹克体育中心", t: "sight", s: "plan", ll: [23.14247, 113.40603], note: "Your events: Dec 10 midday, Dec 12 evening." },
     { n: "Canton Tower", zh: "广州塔", t: "sight", s: "idea", ll: [23.10901, 113.31915], note: "Dec 7 evening, with the river cruise." },
     { n: "Pearl River night cruise (Tianzi Pier)", zh: "天字码头", t: "sight", s: "idea", ll: [23.11782, 113.26703], note: "Evening cruises ~1–1.5 h. Dec 7." },
     { n: "Chen Clan Academy", zh: "陈家祠", t: "sight", s: "idea", ll: [23.12983, 113.24013], note: "Carved clan hall. Dec 11." },
@@ -71,35 +71,56 @@ var LOCAL_MAPS = [
     { k: "boat", pts: [[23.11782, 113.26703], [23.10901, 113.31915]] }
   ] },
 
-{ id: "hongkong", tab: "Hong Kong", title: "Hong Kong", dates: "Dec 8–10 · 3 people", city: "香港",
-  transport: "Use an Octopus card or tap a contactless card at MTR gates. West Kowloon station → hotel: 15–20 min walk or taxi ~HKD 40–60 (~€5–7) per car. Star Ferry ~HKD 5 (~€0.60) pp. Dragon's Back: MTR to Shau Kei Wan, then bus 9 to To Tei Wan (~20 min). Happy Valley: tram, or MTR to Causeway Bay + 10 min walk. Lantau / Big Buddha (alternative, off this map): MTR to Tung Chung, then the Ngong Ping 360 cable car.",
+{ id: "hongkong", tab: "Hong Kong", title: "Hong Kong: Kowloon & Central", dates: "Dec 8–10 · 3 people", city: "香港",
+  transport: "Use an Octopus card or tap a contactless card at MTR gates; taxis mostly want cash. West Kowloon station → hotel: 15–20 min walk or taxi ~HKD 40–60 (~€5–7) per car. Star Ferry ~HKD 5 (~€0.60) pp. Mong Kok markets: MTR to Mong Kok or an upper-deck bus up Nathan Road. Peak Tram from Garden Road; evening queues can be long, so go up by ~17:00 or take a taxi or bus 15. You sleep in Mui Wo: ferries leave from Central Pier 6 (see the Lantau tab).",
   points: [
-    { n: "The Cityview", t: "stay", s: "idea", ll: [22.31378, 114.17169], q: "The Cityview Hotel 23 Waterloo Road Yau Ma Tei", note: "Top pick. ~5 min to Yau Ma Tei MTR." },
-    { n: "Prudential Hotel", t: "stay", s: "idea", ll: [22.30440, 114.17194], q: "Prudential Hotel 222 Nathan Road Jordan", note: "Above Jordan MTR." },
-    { n: "Temple Street Night Market", zh: "廟街", t: "sight", s: "idea", ll: [22.30423, 114.16969], note: "Evening market, sing-song parlours, claypot rice. Dec 8." },
-    { n: "Avenue of Stars (Symphony of Lights)", zh: "星光大道", t: "sight", s: "idea", ll: [22.29415, 114.17579], note: "Harbour light show at 20:00. Dec 8." },
-    { n: "M+ museum", t: "sight", s: "idea", ll: [22.30100, 114.15914], note: "Closed Mondays. Dec 10 morning." },
-    { n: "Hong Kong Palace Museum", zh: "香港故宮文化博物館", t: "sight", s: "idea", ll: [22.30158, 114.15622], note: "Closed Tuesdays. Dec 10 morning." },
-    { n: "The Peak", zh: "山頂", t: "sight", s: "idea", ll: [22.2715, 114.1498], note: "City view. Dec 10 option." },
-    { n: "Happy Valley Racecourse", zh: "跑馬地馬場", t: "sight", s: "idea", ll: [22.27260, 114.18064], note: "Wednesday night races, Dec 9. Entry ~HKD 10 (~€1) pp." },
-    { n: "Dragon's Back", zh: "龍脊", t: "sight", s: "idea", ll: [22.23926, 114.24199], note: "Half-day ridge hike. Dec 9 morning." },
-    { n: "Big Wave Bay", zh: "大浪灣", t: "sight", s: "idea", ll: [22.24645, 114.24682], note: "End of the hike; beach cafés, bus or taxi back." },
+    { n: "Australia Dairy Co.", zh: "澳洲牛奶公司", t: "sight", s: "idea", ll: [22.30461, 114.17059], note: "Scrambled-egg toast, steamed milk pudding. Dec 8 lunch; check its closing day." },
+    { n: "Mak Man Kee", zh: "麥文記", t: "sight", s: "idea", ll: [22.30468, 114.17053], note: "Wonton noodles. Dec 8 lunch option." },
+    { n: "Jade Market", zh: "玉器市場", t: "sight", s: "idea", ll: [22.30913, 114.16995], note: "Dec 8 afternoon." },
+    { n: "Ladies' Market", zh: "女人街", t: "sight", s: "idea", ll: [22.31765, 114.17093], note: "Tung Choi Street stalls. Dec 8 afternoon." },
+    { n: "Goldfish Market", zh: "金魚街", t: "sight", s: "idea", ll: [22.32288, 114.16983], note: "Dec 8 afternoon." },
+    { n: "Flower Market & Yuen Po Bird Garden", zh: "花墟 / 園圃街雀鳥花園", t: "sight", s: "idea", ll: [22.32589, 114.17381], note: "Closes in the evening; go before dark. Dec 8." },
+    { n: "Kam Wah Cafe", zh: "金華冰廳", t: "sight", s: "idea", ll: [22.32230, 114.16975], note: "Pineapple bun with butter, yuen yeung. Dec 8 snack." },
+    { n: "Symphony of Lights (Central waterfront)", t: "sight", s: "idea", a: true, ll: [22.28620, 114.15900], note: "Harbour light show at 20:00. Dec 8." },
+    { n: "Dim sum in Central (Maxim's City Hall / Lin Heung Lau)", t: "sight", s: "idea", a: true, ll: [22.28170, 114.16170], q: "Maxim's Palace City Hall", note: "Dec 8 dinner, after the Peak." },
+    { n: "Temple Street Night Market", zh: "廟街", t: "sight", s: "idea", ll: [22.30423, 114.16969], note: "Evening market, sing-song parlours. Dec 9." },
+    { n: "Hing Kee", zh: "興記菜館", t: "sight", s: "idea", ll: [22.31144, 114.17010], note: "Claypot rice. Dec 9 dinner." },
+    { n: "Mido Cafe", zh: "美都餐室", t: "sight", s: "idea", ll: [22.31023, 114.17037], note: "Retro cha chaan teng. Dec 9 dinner option." },
+    { n: "The Peak", zh: "山頂", t: "sight", s: "idea", ll: [22.27112, 114.15014], note: "Peak Tram up ~17:00 for sunset and the lights. Dec 8." },
+    { n: "Mid-Levels Escalator", zh: "中環至半山自動扶梯", t: "sight", s: "idea", ll: [22.27910, 114.15076], note: "Optional, not in the plan now. Runs uphill from ~10:00." },
+    { n: "Man Mo Temple", zh: "文武廟", t: "sight", s: "idea", ll: [22.28387, 114.15016], note: "Optional, not in the plan now. Hollywood Road." },
+    { n: "Kau Kee", zh: "九記牛腩", t: "sight", s: "idea", ll: [22.28423, 114.15254], note: "Optional, not in the plan now. Beef brisket noodles." },
+    { n: "M+ museum", t: "sight", s: "idea", ll: [22.30100, 114.15914], note: "Optional, not in the plan now. Closed Mondays." },
+    { n: "Hong Kong Palace Museum", zh: "香港故宮文化博物館", t: "sight", s: "idea", ll: [22.30158, 114.15622], note: "Optional, not in the plan now. Closed Tuesdays." },
     { n: "West Kowloon station", zh: "香港西九龍站", t: "move", ll: [22.30623, 114.16621], note: "High-speed trains to and from Guangzhou." },
-    { n: "Jordan MTR", zh: "佐敦站", t: "move", ll: [22.3049, 114.1718], note: "Tsuen Wan line to Central." },
     { n: "Star Ferry (Tsim Sha Tsui)", zh: "天星小輪", t: "move", ll: [22.29354, 114.16799], note: "Ferry to Central, 10 min." },
-    { n: "Star Ferry (Central)", t: "move", ll: [22.2872, 114.1611], note: "" },
-    { n: "Peak Tram (Garden Road)", zh: "山頂纜車", t: "move", ll: [22.27770, 114.15936], note: "Tram up to the Peak." },
-    { n: "Shau Kei Wan MTR", zh: "筲箕灣站", t: "move", ll: [22.2789, 114.2289], note: "Bus 9 to the Dragon's Back trailhead." },
-    { n: "To Tei Wan bus stop", zh: "土地灣", t: "move", ll: [22.22683, 114.23984], note: "Dragon's Back trailhead." }
+    { n: "Central Pier 6 (ferry to Mui Wo)", zh: "中環6號碼頭", t: "move", ll: [22.28736, 114.16028], note: "Dec 8 evening ferry, ~35–55 min." },
+    { n: "Peak Tram (Garden Road)", zh: "山頂纜車", t: "move", ll: [22.27770, 114.15936], note: "Opens ~07:30; queues later." }
   ],
   lines: [
-    { k: "walk", pts: [[22.30623, 114.16621], [22.3049, 114.1718], [22.31378, 114.17169]] },
-    { k: "metro", pts: [[22.3129, 114.1707], [22.3049, 114.1718], [22.2975, 114.1722], [22.2795, 114.1650], [22.2820, 114.1580]] },
-    { k: "metro", pts: [[22.2795, 114.1650], [22.2803, 114.1838], [22.2912, 114.2005], [22.2880, 114.2096], [22.2789, 114.2289]] },
-    { k: "car", pts: [[22.2789, 114.2289], [22.22683, 114.23984]] },
-    { k: "walk", pts: [[22.22683, 114.23984], [22.23926, 114.24199], [22.24645, 114.24682]] },
-    { k: "boat", pts: [[22.29354, 114.16799], [22.2872, 114.1611]] },
-    { k: "rail", pts: [[22.27770, 114.15936], [22.2715, 114.1498]] }
+    { k: "boat", pts: [[22.29354, 114.16799], [22.28704, 114.16119]] },
+    { k: "rail", pts: [[22.27770, 114.15936], [22.27112, 114.15014]] },
+    { k: "metro", pts: [[22.32013, 114.16932], [22.31237, 114.17079], [22.30469, 114.17156], [22.29750, 114.17220], [22.27950, 114.16500], [22.28200, 114.15800]] }
+  ] },
+
+{ id: "lantau", tab: "Lantau", title: "Lantau: Mui Wo, Lantau Peak, Big Buddha", dates: "Dec 8–9 · 3 people", city: "香港",
+  transport: "Ferry Central Pier 6 → Mui Wo ~35–55 min, est. HKD 20–40 (~€2–5) pp. Mui Wo → Pak Kung Au: bus 3M or taxi, ~20 min. Lantau Peak ~3 h to Ngong Ping. Ngong Ping 360 down to Tung Chung ~25 min, est. ~HKD 200 (~€23) pp one way (check maintenance dates), then MTR to Kowloon ~30–40 min.",
+  points: [
+    { n: "Seaview Holiday Resort", t: "stay", s: "plan", ll: [22.27166, 113.99941], q: "Seaview Holiday Resort Mui Wo", note: "Both Hong Kong nights, Dec 8–10. 11 Tung Wan Tau Road, ~10 min walk from the ferry." },
+    { n: "Lantau Peak", zh: "鳳凰山", t: "sight", s: "idea", ll: [22.24930, 113.91994], note: "934 m, ~3 h hike from Pak Kung Au down to Ngong Ping. Dec 9 morning." },
+    { n: "Big Buddha", zh: "天壇大佛", t: "sight", s: "idea", a: true, ll: [22.25390, 113.90470], note: "Dec 9, after the hike." },
+    { n: "Po Lin Monastery", zh: "寶蓮禪寺", t: "sight", s: "idea", ll: [22.25526, 113.90756], note: "Vegetarian lunch. Dec 9." },
+    { n: "Tai O", zh: "大澳", t: "sight", s: "idea", ll: [22.25415, 113.86362], note: "Stilt-house fishing village; option instead of the cable car. Dec 9." },
+    { n: "Mui Wo Ferry Pier", zh: "梅窩碼頭", t: "move", ll: [22.26487, 114.00115], note: "Bus 3M to Pak Kung Au from here." },
+    { n: "Pak Kung Au (trailhead)", zh: "伯公坳", t: "move", ll: [22.24815, 113.94322], note: "Bus stop and Lantau Peak trailhead." },
+    { n: "Tung Chung (Ngong Ping 360 + MTR)", zh: "東涌", t: "move", a: true, ll: [22.28930, 113.94330], note: "Cable car terminal next to Tung Chung MTR." },
+    { n: "Central Pier 6 (ferry to Mui Wo)", zh: "中環6號碼頭", t: "move", ll: [22.28736, 114.16028], note: "Dec 8 evening ferry, ~35–55 min." }
+  ],
+  lines: [
+    { k: "boat", pts: [[22.28736, 114.16028], [22.26487, 114.00115]] },
+    { k: "car", pts: [[22.26487, 114.00115], [22.24815, 113.94322]] },
+    { k: "walk", pts: [[22.24815, 113.94322], [22.24930, 113.91994], [22.25526, 113.90756]] },
+    { k: "rail", pts: [[22.25650, 113.90100], [22.28930, 113.94330]] }
   ] },
 
 { id: "yangshuo", tab: "Yangshuo", title: "Yangshuo & Xingping", dates: "Dec 13–14 · 5 people", city: "阳朔",
@@ -177,7 +198,16 @@ var TRIP_ROUTE = [
   { d: "Dec 5", m: "car", t: "Baiyun Airport → Foshan hotel, ~1 h", p: [[23.3925, 113.2989], [23.00525, 113.03409]] },
   { d: "Dec 7", m: "car", t: "Foshan → Qinghui Garden (Shunde) → Tianyuan Hotel", p: [[23.00525, 113.03409], [22.8384, 113.2498], [23.1270, 113.3640]] },
   { d: "Dec 8", m: "rail", t: "Guangzhou East → Hong Kong West Kowloon, ~1–2 h", p: [[23.1270, 113.3640], [23.15254, 113.31944], [22.5367, 114.0533], [22.30623, 114.16621]] },
-  { d: "Dec 10", m: "rail", t: "Hong Kong West Kowloon → Guangzhou East, then Tianyuan Hotel", p: [[22.30623, 114.16621], [22.5367, 114.0533], [23.15254, 113.31944], [23.1270, 113.3640]] },
+  { d: "Dec 8", m: "boat", t: "Central Pier 6 → Mui Wo ferry, ~35–55 min", p: [[22.28736, 114.16028], [22.26487, 114.00115]] },
+  { d: "Dec 9", m: "car", t: "Mui Wo → Pak Kung Au, bus 3M or taxi ~20 min", p: [[22.26487, 114.00115], [22.24815, 113.94322]] },
+  { d: "Dec 9", m: "walk", t: "Pak Kung Au → Lantau Peak → Ngong Ping, ~3 h hike", p: [[22.24815, 113.94322], [22.24930, 113.91994], [22.25526, 113.90756]] },
+  { d: "Dec 9", m: "rail", t: "Ngong Ping 360 cable car → Tung Chung, ~25 min", p: [[22.25650, 113.90100], [22.28930, 113.94330]] },
+  { d: "Dec 9", m: "metro", t: "Tung Chung → Kowloon by MTR, ~30–40 min", p: [[22.28930, 113.94330], [22.33170, 114.02890], [22.35860, 114.10760], [22.31780, 114.16020], [22.30850, 114.17100]] },
+  { d: "Dec 9", m: "boat", t: "Evening back to Mui Wo: ferry from Central Pier 6 (or MTR + bus 3M)", p: [[22.28736, 114.16028], [22.26487, 114.00115]] },
+  { d: "Dec 10", m: "boat", t: "Mui Wo → Central, early ferry ~35–55 min", p: [[22.26487, 114.00115], [22.28736, 114.16028]] },
+  { d: "Dec 10", m: "metro", t: "Central → West Kowloon, MTR or taxi ~15 min", p: [[22.28736, 114.16028], [22.30623, 114.16621]] },
+  { d: "Dec 10", m: "rail", t: "Hong Kong West Kowloon → Guangzhou East, ~08:30–09:00 train, then Tianyuan Hotel", p: [[22.30623, 114.16621], [22.5367, 114.0533], [23.15254, 113.31944], [23.1270, 113.3640]] },
+  { d: "Dec 10", m: "metro", t: "Tianyuan → Guangdong Olympic Sports Center (Huangcun), ~20–30 min, for midday", p: [[23.1270, 113.3640], [23.12186, 113.40543], [23.14247, 113.40603]] },
   { d: "Dec 13", m: "metro", t: "Tianyuan Hotel → Guangzhou South, 45–60 min", p: [[23.1270, 113.3640], [22.9914, 113.2640]] },
   { d: "Dec 13", m: "rail", t: "Guangzhou South → Yangshuo, ~2–2.5 h", p: [[22.9914, 113.2640], [23.0500, 112.4700], [24.4000, 111.5500], [24.96361, 110.56336]] },
   { d: "Dec 13", m: "car", t: "Yangshuo station → Xiatangzhai, ~50 min", p: [[24.96361, 110.56336], [24.7768, 110.4331]] },
@@ -203,11 +233,13 @@ var TRIP_ROUTE = [
   layers['OSM (German style)'].addTo(map);
   const over = { 'Route': L.layerGroup().addTo(map), 'Stays': L.layerGroup().addTo(map), 'See & do': L.layerGroup().addTo(map), 'Stations & piers': L.layerGroup().addTo(map) };
   L.control.layers(layers, over, {position: 'bottomright', collapsed: false}).addTo(map);
-  const col = { rail: '#1f6b58', car: '#b07a00', metro: '#2f5fa7' };
+  const col = { rail: '#1f6b58', car: '#b07a00', metro: '#2f5fa7', boat: '#2a7f96', walk: '#b8371f' };
   const all = L.latLngBounds([]);
   TRIP_ROUTE.forEach(leg => {
     const o = { color: col[leg.m] || '#333', weight: leg.m === 'rail' ? 5 : 4, opacity: 0.85 };
     if (leg.m === 'car') o.dashArray = '2 8';
+    if (leg.m === 'boat') o.dashArray = '8 6';
+    if (leg.m === 'walk') o.dashArray = '1 7';
     if (leg.dash) o.dashArray = '12 8';
     L.polyline(leg.p, o).bindTooltip('<b>' + esc(leg.d) + '</b> · ' + esc(leg.t), {sticky: true}).addTo(over['Route']);
     leg.p.forEach(q => all.extend(q));
