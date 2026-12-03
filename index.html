@@ -12,6 +12,8 @@
   .pin.move { background: #b07a00; border: none; box-shadow: none; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
   .pin.stay.idea { background: #fff; border: 3px solid #b8371f; }
   .pin.sight.idea { background: #fff; border: 3px solid #1f6b58; }
+  .pin.cin { background: #6a3fa0; border-radius: 5px; color: #fff; font: 9px/13px system-ui, sans-serif; text-align: center; }
+  .pop .f { color: #6a3fa0; font-weight: 600; margin: 2px 0; }
   #info { position: absolute; z-index: 1000; top: 10px; right: 10px; background: #fff; padding: 6px 10px; border-radius: 6px;
           box-shadow: 0 1px 4px #0005; max-width: 320px; }
   #info b { font-weight: 600; }
@@ -21,7 +23,7 @@
 </style></head><body>
 <div id="info"><b>South China, 5–19 Dec 2026</b><br>
   <span style="color:#1f6b58">━</span> train · <span style="color:#b07a00">┅</span> car · <span style="color:#2f5fa7">━</span> metro · <span style="color:#2a7f96">┅</span> ferry · <span style="color:#b8371f">┄</span> hike ·
-  red = stays, green = see &amp; do, amber = stations; outlined = idea
+  red = stays, green = see &amp; do, amber = stations; outlined = idea; <span style="color:#6a3fa0">&#9632;</span> premium cinemas (switch on below)
   <div id="jump"></div></div>
 <div id="map"></div>
 <script>
@@ -196,6 +198,7 @@ var TRIP_ROUTE = [
   { d: "Dec 17", m: "car", t: "Xinyinzhan → Feixia → Tianhe", p: [[23.55542, 113.12410], [23.72560, 113.17555], [23.1270, 113.3640]] },
   { d: "Dec 19", m: "car", t: "Tianhe → Baiyun Airport at 04:30, ~40 min", p: [[23.1270, 113.3640], [23.3925, 113.2989]] }
 ];
+var CINEMAS = [{"n": "Emperor Cinemas iSQUARE", "zh": "英皇戲院 iSQUARE", "city": "香港", "ll": [22.29699, 114.17185], "f": "IMAX with Laser: the largest IMAX screen in Hong Kong (~21 × 12 m, 458 seats)", "note": "iSQUARE 7/F, 63 Nathan Road, Tsim Sha Tsui. On the way to the Star Ferry on Dec 8."}, {"n": "K11 Art House", "zh": "K11 Art House", "city": "香港", "ll": [22.29459, 114.17495], "f": "IMAX with Laser (~20.7 × 11.8 m, 364 seats)", "note": "K11 MUSEA 4/F, 18 Salisbury Road, Tsim Sha Tsui waterfront, 5 min from the Star Ferry."}, {"n": "Premiere Elements", "zh": "PREMIERE ELEMENTS 圓方", "city": "香港", "ll": [22.30492, 114.16221], "f": "CGS China Giant Screen (only one in Hong Kong), THX hall, 3 Dolby Atmos halls", "note": "Elements mall 2/F, above Kowloon station and next to West Kowloon station (Dec 8 arrival, Dec 10 departure)."}, {"n": "GALA Cinema Langham Place", "zh": "GALA CINEMA 朗豪坊", "city": "香港", "ll": [22.31825, 114.16861], "f": "4DX hall and a Dolby Atmos hall", "note": "Langham Place 8/F, 8 Argyle Street, Mong Kok. Next to the Ladies' Market (Dec 8)."}, {"n": "B+ cinema MOKO", "zh": "B+ cinema MOKO", "city": "香港", "ll": [22.32334, 114.17233], "f": "Digital IMAX (the smallest in Hong Kong, not laser)", "note": "MOKO 4/F, 193 Prince Edward Road West, Mong Kok East. 5 min from the Flower Market and Goldfish Market."}, {"n": "Palace ifc", "zh": "PALACE ifc", "city": "香港", "ll": [22.28509, 114.1586], "f": "DTS:X hall (181 seats), the others Dolby 7.1", "note": "IFC Mall 1/F, Central. 3 min from Central Pier 6, the Mui Wo ferry (Dec 8 and 10)."}, {"n": "CGV D2 Place", "zh": "CGV D2 Place", "city": "香港", "ll": [22.33614, 114.14755], "f": "ScreenX 270° three-screen hall (only one in Hong Kong)", "note": "D2 Place Two 10–11/F, 15 Cheung Shun Street, Lai Chi Kok. Off the route."}, {"n": "MCL Movie Town", "zh": "MCL 沙田 MOVIE TOWN", "city": "香港", "ll": [22.38114, 114.18837], "f": "Onyx Cinema LED screen (10.3 × 5.4 m), MX4D, 2 laser + Dolby Atmos halls", "note": "New Town Plaza, Sha Tin. The most high-tech halls in Hong Kong; off the route (East Rail line)."}, {"n": "CineArt MegaBox", "zh": "影藝戲院 MegaBox", "city": "香港", "ll": [22.32103, 114.20774], "f": "IMAX with Laser (271 seats)", "note": "MegaBox 11/F, Kowloon Bay. Off the route."}, {"n": "MCL AIRSIDE", "zh": "MCL AIRSIDE", "city": "香港", "ll": [22.33097, 114.19814], "f": "LUXE big-screen hall (305 seats), laser projection in all halls", "note": "AIRSIDE 5/F, Kai Tak, one of the newest malls. Off the route."}, {"n": "Huanying Cinema, Tianhe ICC", "zh": "寰映影城（天河环贸店）", "city": "广州", "a": true, "ll": [23.14484, 113.32079], "f": "IMAX Laser XT (3rd-generation laser)", "note": "Guangzhou ICC (广州环贸中心), Linhe Middle Road, Tianhe; ~10 min from Guangzhou East station."}, {"n": "Jinyi Cinema, Haizhu City (laser IMAX)", "zh": "金逸影城（海珠城激光IMAX店）", "city": "广州", "a": true, "ll": [23.09818, 113.26842], "f": "IMAX laser (2nd generation, 4K dual-lens), 12-channel sound", "note": "R&F Haizhu City mall (富力海珠城), Changgang, Haizhu."}, {"n": "Feiyang Cinema, Lefeng Plaza", "zh": "飞扬影城（IMAX激光乐峰店）", "city": "广州", "a": true, "ll": [23.09131, 113.25382], "f": "IMAX laser (2nd generation)", "note": "Lefeng Plaza (乐峰广场), Shayuan, Haizhu."}, {"n": "Zhuying Xinghuan Cinema", "zh": "珠影星寰国际影城", "city": "广州", "ll": [23.11648, 113.25883], "f": "CINITY hall (4K, high frame rate, 135 m² screen)", "note": "Qiaoguang West Road, by Haizhu Square, ~15 min from the old town (Dec 11). Format from older reviews: check before going."}, {"n": "Hengdian Cinema, Liwan Health Port", "zh": "横店电影城（荔湾健康港店）", "city": "广州", "a": true, "ll": [23.06175, 113.25338], "f": "IMAX Laser XT (3rd-generation laser)", "note": "Dongsha, south Liwan, across the river from the old town."}, {"n": "Maya Cinema, Yunmen New Park", "zh": "美亚影城（云门店）", "city": "广州", "a": true, "ll": [23.23979, 113.28641], "f": "IMAX laser (2nd generation), one of the biggest screens in Guangzhou (~21 × 12 m), 12.1 sound", "note": "云门 New Park, Baiyun district, north of the centre. Off the route."}, {"n": "Wanda Cinema, Panyu Wanda Plaza", "zh": "万达影城（番禺万达广场店）", "city": "广州", "a": true, "ll": [23.00973, 113.34388], "f": "IMAX Laser XT, the largest laser IMAX hall in Guangzhou (290 seats), upgraded July 2026", "note": "Panyu Wanda Plaza, Wanbo business district; metro line 7, ~15 min from Guangzhou South."}, {"n": "Guangdong Science Center IMAX", "zh": "广东科学中心 IMAX", "city": "广州", "ll": [23.04198, 113.3568], "f": "Giant IMAX screen (~29 × 22 m), the only 70 mm film IMAX projector in Guangzhou", "note": "Higher Education Mega Center island, Panyu. Shows mainly science films; check the programme and opening days."}, {"n": "Tangde Cinema, Baiyun Hui", "zh": "唐德国际影城（白云汇店）", "city": "广州", "a": true, "ll": [23.20527, 113.2638], "f": "Dolby Cinema (Dolby Vision + Atmos)", "note": "Baiyun Hui Plaza, Huangshi East Road, Baiyun. Info from 2020: check before going."}];
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   const map = L.map('map');
   // keyless tile servers that accept pages opened from disk; switch with the control if one stops working
@@ -205,7 +208,7 @@ var TRIP_ROUTE = [
     'OpenTopoMap': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {maxZoom: 17, attribution: osm + ', SRTM | &copy; OpenTopoMap (CC-BY-SA)'}),
   };
   layers['OSM (German style)'].addTo(map);
-  const over = { 'Route': L.layerGroup().addTo(map), 'Stays': L.layerGroup().addTo(map), 'See & do': L.layerGroup().addTo(map), 'Stations & piers': L.layerGroup().addTo(map) };
+  const over = { 'Route': L.layerGroup().addTo(map), 'Stays': L.layerGroup().addTo(map), 'See & do': L.layerGroup().addTo(map), 'Stations & piers': L.layerGroup().addTo(map), 'Cinemas (IMAX, Dolby, 4DX…)': L.layerGroup() };
   L.control.layers(layers, over, {position: 'bottomright', collapsed: false}).addTo(map);
   const col = { rail: '#1f6b58', car: '#b07a00', metro: '#2f5fa7', boat: '#2a7f96', walk: '#b8371f' };
   const all = L.latLngBounds([]);
@@ -231,6 +234,16 @@ var TRIP_ROUTE = [
     L.marker(p.ll, {icon: L.divIcon({className: 'pin ' + p.t + (idea ? ' idea' : ''), iconSize: [size, size]}), riseOnHover: true})
       .bindTooltip(esc(p.n)).bindPopup(html).addTo(over[groupOf[p.t]]);
   }));
+  const cinLayer = over['Cinemas (IMAX, Dolby, 4DX…)'];
+  CINEMAS.forEach(c => {
+    const html = '<div class="pop"><div class="n">' + esc(c.n) + (c.a ? ' ≈' : '') + '</div><div class="m">' + esc(c.zh) + '</div>' +
+      '<div class="f">' + esc(c.f) + '</div><div>' + esc(c.note) + '</div>' +
+      '<div class="l"><a href="https://uri.amap.com/search?keyword=' + encodeURIComponent(c.zh + ' ' + c.city) + '" target="_blank">Open in Amap</a> · check showtimes before going</div></div>';
+    L.marker(c.ll, {icon: L.divIcon({className: 'pin cin', html: '&#9654;', iconSize: [17, 17]}), riseOnHover: true})
+      .bindTooltip(esc(c.n)).bindPopup(html).addTo(cinLayer);
+  });
+  // add ?cinemas to the address to show the layer at load
+  if (/[?&]cinemas(=|&|$)/.test(location.search)) cinLayer.addTo(map);
   map.fitBounds(all, {padding: [30, 30]});
   const jump = document.getElementById('jump');
   const add = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; jump.appendChild(b); };
