@@ -41,7 +41,7 @@ var LOCAL_MAPS = [
     { n: "Nanfeng Ancient Kiln", zh: "南风古灶", t: "sight", s: "idea", ll: [23.00674, 113.07180], note: "500-year-old dragon kilns, Shiwan pottery. Close to the hotel. Dec 6." },
     { n: "Qinghui Garden", zh: "清晖园", t: "sight", s: "idea", ll: [22.8384, 113.2498], note: "Shunde garden; double-skin milk shops nearby in Daliang. Dec 7 morning." },
     { n: "Fengjian Water Village", zh: "逢简水乡", t: "sight", s: "idea", ll: [22.8156, 113.1491], note: "Canals and stone bridges. Dec 7 alternative." },
-    { n: "Zumiao metro (Guangfo line)", zh: "祖庙站", t: "move", ll: [23.0261, 113.1100], note: "Metro to Guangzhou." }
+    { n: "Zumiao metro (Guangfo line)", d: "Dec 5–7", zh: "祖庙站", t: "move", ll: [23.0261, 113.1100], note: "Metro to Guangzhou." }
   ],
   lines: [
     { k: "car", pts: [[23.00525, 113.03409], [23.00674, 113.07180], [23.03163, 113.10809]] },
@@ -51,7 +51,7 @@ var LOCAL_MAPS = [
 { id: "guangzhou", tab: "Guangzhou", title: "Guangzhou", dates: "Dec 7–8 · Dec 10–13 · 3 people", city: "广州",
   transport: "The metro covers everything (CNY 2–8 (~€0.30–1.10) pp a ride). DiDi is cheap for 3: short rides in Tianhe est. CNY 15–30 (~€2–4) per car. Tianyuan → Guangzhou East ~15 min by DiDi (Dec 8). Tianyuan → Guangzhou South ~45–60 min by metro or ~40 min by DiDi, est. CNY 70–90 (~€10–12) per car (Dec 13). Stadium: Huangcun metro, a few stops east; after events use the metro, taxis are scarce.",
   points: [
-    { n: "Tianyuan Hotel (Tianhe Park)", t: "stay", s: "booked", a: true, ll: [23.1270, 113.3640], q: "Tianyuan Hotel Guangzhou Financial City Tianhe Park", note: "Booked Dec 7–8 and Dec 10–13. Luggage room Dec 13–19, rooms for 5 on Dec 17. Check the address in your booking." },
+    { n: "Tianyuan Hotel (Tianhe Park)", d: "Dec 7–8, 10–13, 17–19", t: "stay", s: "booked", a: true, ll: [23.1270, 113.3640], q: "Tianyuan Hotel Guangzhou Financial City Tianhe Park", note: "Booked Dec 7–8 and Dec 10–13. Luggage room Dec 13–19, rooms for 5 on Dec 17. Check the address in your booking." },
     { n: "Guangdong Olympic Sports Center", zh: "广东奥林匹克体育中心", t: "sight", s: "plan", ll: [23.14247, 113.40603], note: "Your events: Dec 10 afternoon, Dec 12 morning to midday." },
     { n: "Canton Tower", zh: "广州塔", t: "sight", s: "idea", ll: [23.10901, 113.31915], note: "Dec 7 evening, with the river cruise." },
     { n: "Pearl River night cruise (Tianzi Pier)", zh: "天字码头", t: "sight", s: "idea", ll: [23.11782, 113.26703], note: "Evening cruises ~1–1.5 h. Dec 7." },
@@ -63,10 +63,10 @@ var LOCAL_MAPS = [
     { n: "Dongshankou", zh: "东山口", t: "sight", s: "idea", ll: [23.1271, 113.2909], note: "Red-brick villas and cafés. Dec 12 afternoon option." },
     { n: "Baiyun Mountain", zh: "白云山", t: "sight", s: "idea", ll: [23.16700, 113.29260], note: "Cable car up, walk down. Dec 12 afternoon, if dry." },
     { n: "Xiaozhou Village", zh: "小洲村", t: "sight", s: "idea", ll: [23.06205, 113.35014], note: "Oyster-shell walls, artists' village. Dec 12 afternoon option." },
-    { n: "Tianhe Park metro", zh: "天河公园站", t: "move", ll: [23.12733, 113.35841], note: "Your nearest metro." },
-    { n: "Guangzhou East station", zh: "广州东站", t: "move", ll: [23.15254, 113.31944], note: "Trains to Hong Kong, Dec 8." },
-    { n: "Guangzhou South station", zh: "广州南站", t: "move", ll: [22.9914, 113.2640], note: "Train to Yangshuo, Dec 13." },
-    { n: "Huangcun metro", zh: "黄村站", t: "move", ll: [23.12186, 113.40543], note: "Nearest metro to the stadium." }
+    { n: "Tianhe Park metro", d: "Dec 7, 10–13, 17–18", zh: "天河公园站", t: "move", ll: [23.12733, 113.35841], note: "Your nearest metro." },
+    { n: "Guangzhou East station", d: "Dec 8, 10", zh: "广州东站", t: "move", ll: [23.15254, 113.31944], note: "Trains to Hong Kong, Dec 8." },
+    { n: "Guangzhou South station", d: "Dec 13, 15", zh: "广州南站", t: "move", ll: [22.9914, 113.2640], note: "Train to Yangshuo, Dec 13." },
+    { n: "Huangcun metro", d: "Dec 10, 12", zh: "黄村站", t: "move", ll: [23.12186, 113.40543], note: "Nearest metro to the stadium." }
   ],
   lines: [
     { k: "metro", pts: [[23.12733, 113.35841], [23.12186, 113.40543]] },
@@ -98,9 +98,9 @@ var LOCAL_MAPS = [
     { n: "M+ museum", t: "sight", s: "idea", ll: [22.30100, 114.15914], note: "Optional. Closed Mondays." },
     { n: "Hong Kong Palace Museum", zh: "香港故宮文化博物館", t: "sight", s: "idea", ll: [22.30158, 114.15622], note: "Optional. Closed Tuesdays." },
     { n: "West Kowloon station", zh: "香港西九龍站", t: "move", ll: [22.30623, 114.16621], note: "Dec 8: G6545 arrives 10:21 (booked). Dec 10: ~12:00–12:30 back to Guangzhou." },
-    { n: "Star Ferry (Tsim Sha Tsui)", zh: "天星小輪", t: "move", ll: [22.29354, 114.16799], note: "Ferry to Central, 10 min." },
-    { n: "Central Pier 6 (ferry to Mui Wo)", zh: "中環6號碼頭", t: "move", ll: [22.28736, 114.16028], note: "Dec 8 evening ferry, ~35–55 min." },
-    { n: "Peak Tram (Garden Road)", zh: "山頂纜車", t: "move", ll: [22.27770, 114.15936], note: "Opens ~07:30; queues later." }
+    { n: "Star Ferry (Tsim Sha Tsui)", d: "Dec 8", zh: "天星小輪", t: "move", ll: [22.29354, 114.16799], note: "Ferry to Central, 10 min." },
+    { n: "Central Pier 6 (ferry to Mui Wo)", d: "Dec 8–10", zh: "中環6號碼頭", t: "move", ll: [22.28736, 114.16028], note: "Dec 8 evening ferry, ~35–55 min." },
+    { n: "Peak Tram (Garden Road)", d: "Dec 8", zh: "山頂纜車", t: "move", ll: [22.27770, 114.15936], note: "Opens ~07:30; queues later." }
   ],
   lines: [
     { k: "boat", pts: [[22.29354, 114.16799], [22.28704, 114.16119]] },
@@ -116,10 +116,10 @@ var LOCAL_MAPS = [
     { n: "Big Buddha", zh: "天壇大佛", t: "sight", s: "idea", a: true, ll: [22.25390, 113.90470], note: "Dec 9, after the hike." },
     { n: "Po Lin Monastery", zh: "寶蓮禪寺", t: "sight", s: "idea", ll: [22.25526, 113.90756], note: "Vegetarian lunch. Dec 9." },
     { n: "Tai O", zh: "大澳", t: "sight", s: "idea", ll: [22.25415, 113.86362], note: "Stilt-house fishing village; option instead of the cable car. Dec 9." },
-    { n: "Mui Wo Ferry Pier", zh: "梅窩碼頭", t: "move", ll: [22.26487, 114.00115], note: "Bus 3M to Pak Kung Au from here." },
-    { n: "Pak Kung Au (trailhead)", zh: "伯公坳", t: "move", ll: [22.24815, 113.94322], note: "Bus stop and Lantau Peak trailhead." },
-    { n: "Tung Chung (Ngong Ping 360 + MTR)", zh: "東涌", t: "move", a: true, ll: [22.28930, 113.94330], note: "Cable car terminal next to Tung Chung MTR." },
-    { n: "Central Pier 6 (ferry to Mui Wo)", zh: "中環6號碼頭", t: "move", ll: [22.28736, 114.16028], note: "Dec 8 evening ferry, ~35–55 min." }
+    { n: "Mui Wo Ferry Pier", d: "Dec 8–10", zh: "梅窩碼頭", t: "move", ll: [22.26487, 114.00115], note: "Bus 3M to Pak Kung Au from here." },
+    { n: "Pak Kung Au (trailhead)", d: "Dec 9", zh: "伯公坳", t: "move", ll: [22.24815, 113.94322], note: "Bus stop and Lantau Peak trailhead." },
+    { n: "Tung Chung (Ngong Ping 360 + MTR)", d: "Dec 9", zh: "東涌", t: "move", a: true, ll: [22.28930, 113.94330], note: "Cable car terminal next to Tung Chung MTR." },
+    { n: "Central Pier 6 (ferry to Mui Wo)", d: "Dec 8–10", zh: "中環6號碼頭", t: "move", ll: [22.28736, 114.16028], note: "Dec 8 evening ferry, ~35–55 min." }
   ],
   lines: [
     { k: "boat", pts: [[22.28736, 114.16028], [22.26487, 114.00115]] },
@@ -136,14 +136,14 @@ var LOCAL_MAPS = [
     { n: "Yangshuo Village Inn", t: "stay", s: "idea", ll: [24.72274, 110.47456], q: "Yangshuo Village Inn Moon Hill", note: "Free bikes, next to Moon Hill." },
     { n: "This Old Place Li-River Inn", t: "stay", s: "idea", a: true, ll: [24.9190, 110.5310], q: "This Old Place Li-River Inn Xingping", note: "Xingping option if you skip cycling." },
     { n: "Yulong Bridge", zh: "遇龙桥", t: "sight", s: "idea", ll: [24.8121, 110.3939], note: "Top of the ride; raft back down. Dec 13." },
-    { n: "Jiuxian village", zh: "旧县村", t: "sight", s: "idea", ll: [24.78850, 110.42641], note: "Old village on the bike route." },
-    { n: "Gongnong Bridge", zh: "工农桥", t: "sight", s: "idea", ll: [24.73733, 110.48638], note: "End of the Yulong raft route." },
+    { n: "Jiuxian village", d: "Dec 13", zh: "旧县村", t: "sight", s: "idea", ll: [24.78850, 110.42641], note: "Old village on the bike route." },
+    { n: "Gongnong Bridge", d: "Dec 13", zh: "工农桥", t: "sight", s: "idea", ll: [24.73733, 110.48638], note: "End of the Yulong raft route." },
     { n: "Moon Hill", zh: "月亮山", t: "sight", s: "idea", ll: [24.72810, 110.46773], note: "Sunset climb, ~30 min up." },
-    { n: "West Street", zh: "西街", t: "sight", s: "idea", ll: [24.77817, 110.49046], note: "Evening walk, beer fish." },
+    { n: "West Street", d: "Dec 13–14", zh: "西街", t: "sight", s: "idea", ll: [24.77817, 110.49046], note: "Evening walk, beer fish." },
     { n: "Xingping old town", zh: "兴坪古镇", t: "sight", s: "idea", ll: [24.9176, 110.5340], note: "Dec 14, day trip from Xiatangzhai." },
     { n: "Li River raft (20-yuan view)", zh: "20元人民币背景", t: "sight", s: "idea", ll: [24.92454, 110.51739], note: "Bamboo raft from Xingping. Dec 14." },
-    { n: "Laozhai Hill", zh: "老寨山", t: "sight", s: "idea", ll: [24.91773, 110.52050], note: "Short steep climb, big view." },
-    { n: "Xianggong Hill", zh: "相公山", t: "sight", s: "idea", ll: [24.92583, 110.47904], note: "Sunrise viewpoint, optional." },
+    { n: "Laozhai Hill", d: "Dec 14", zh: "老寨山", t: "sight", s: "idea", ll: [24.91773, 110.52050], note: "Short steep climb, big view." },
+    { n: "Xianggong Hill", d: "Dec 15", zh: "相公山", t: "sight", s: "idea", ll: [24.92583, 110.47904], note: "Sunrise viewpoint, optional." },
     { n: "Yangshuo station", zh: "阳朔站", t: "move", ll: [24.96361, 110.56336], note: "High-speed trains: arrive Dec 13, leave Dec 15." }
   ],
   lines: [
@@ -159,15 +159,15 @@ var LOCAL_MAPS = [
   transport: "Dec 15: Qingyuan station → Xinyinzhan by 6-seat DiDi or 2 taxis, ~30 min. Dec 16: car with driver for Gulong Gorge, est. CNY 500–700 (~€69–96) (~CNY 100–140 (~€14–19) pp). Dec 17: Feixia by car, then to Tianhe ~1 h, est. CNY 200–260 (~€27–36) per car (~CNY 40–50 (~€5–7) pp). Dec 19 (3 people): pre-booked taxi Tianhe → airport at 04:30, ~40 min, est. CNY 100–130 (~€14–18) per car.",
   points: [
     { n: "Xinyinzhan Hot Spring Resort", zh: "新银盏温泉度假村", t: "stay", s: "idea", a: true, ll: [23.55542, 113.12410], note: "Dec 15–17, both nights; hot springs included." },
-    { n: "Holiday Inn Express Baiyun Airport T2", t: "stay", s: "idea", a: true, ll: [23.4080, 113.2900], q: "Holiday Inn Express Guangzhou Baiyun Airport T2", note: "Optional Dec 18 night for 3 instead of the Tianhe room." },
-    { n: "Pullman Guangzhou Baiyun Airport", t: "stay", s: "idea", a: true, ll: [23.3870, 113.3060], q: "Pullman Guangzhou Baiyun Airport", note: "Closest to the terminals; pricier." },
+    { n: "Holiday Inn Express Baiyun Airport T2", d: "Dec 18–19", t: "stay", s: "idea", a: true, ll: [23.4080, 113.2900], q: "Holiday Inn Express Guangzhou Baiyun Airport T2", note: "Optional Dec 18 night for 3 instead of the Tianhe room." },
+    { n: "Pullman Guangzhou Baiyun Airport", d: "Dec 18–19", t: "stay", s: "idea", a: true, ll: [23.3870, 113.3060], q: "Pullman Guangzhou Baiyun Airport", note: "Closest to the terminals; pricier." },
     { n: "Gulong Gorge", zh: "古龙峡", t: "sight", s: "idea", ll: [23.78263, 112.95310], note: "Glass bridge and waterfall trail. Dec 16." },
     { n: "Feixia", zh: "飞霞山", t: "sight", s: "idea", a: true, ll: [23.72560, 113.17555], note: "Taoist temples, Beijiang gorge boat. Dec 17 morning." },
-    { n: "Beijiang river promenade", zh: "北江", t: "sight", s: "idea", a: true, ll: [23.68500, 113.05600], note: "Evening walk option from the resort by taxi." },
-    { n: "Qingyuan station", zh: "清远站", t: "move", ll: [23.69668, 113.12914], note: "High-speed train from Guangzhou South, Dec 15." },
-    { n: "Yinzhan station", zh: "银盏站", t: "move", ll: [23.55200, 113.12474], note: "Intercity trains, 370 m from the resort." },
-    { n: "Huadu station", zh: "花都站", t: "move", ll: [23.37970, 113.19713], note: "Intercity change for Airport North." },
-    { n: "Baiyun Airport (T2, Airport North station)", zh: "白云机场北站", t: "move", ll: [23.3973, 113.3005], note: "Flight 07:35 on Dec 19." }
+    { n: "Beijiang river promenade", d: "Dec 15–17", zh: "北江", t: "sight", s: "idea", a: true, ll: [23.68500, 113.05600], note: "Evening walk option from the resort by taxi." },
+    { n: "Qingyuan station", d: "Dec 15, 17", zh: "清远站", t: "move", ll: [23.69668, 113.12914], note: "High-speed train from Guangzhou South, Dec 15." },
+    { n: "Yinzhan station", d: "Dec 15–17", zh: "银盏站", t: "move", ll: [23.55200, 113.12474], note: "Intercity trains, 370 m from the resort." },
+    { n: "Huadu station", d: "Dec 18–19", zh: "花都站", t: "move", ll: [23.37970, 113.19713], note: "Intercity change for Airport North." },
+    { n: "Baiyun Airport (T2, Airport North station)", d: "Dec 5, 19", zh: "白云机场北站", t: "move", ll: [23.3973, 113.3005], note: "Flight 07:35 on Dec 19." }
   ],
   lines: [
     { k: "car", pts: [[23.69668, 113.12914], [23.55542, 113.12410]] },
