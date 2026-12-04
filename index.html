@@ -28,6 +28,13 @@
   #info { position: absolute; z-index: 1000; top: 10px; right: 10px; background: #fff; padding: 6px 10px; border-radius: 6px;
           box-shadow: 0 1px 4px #0005; max-width: 320px; }
   #info b { font-weight: 600; }
+  .loc-btn a { font: 18px/30px system-ui, sans-serif !important; color: #333 !important; }
+  .loc-btn.on a { background: #1a73e8 !important; color: #fff !important; }
+  .loc-btn.wait a { animation: locp 1s infinite alternate; }
+  @keyframes locp { from { opacity: 1; } to { opacity: .35; } }
+  .me-dot { background: #1a73e8; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #0005, 0 0 8px #1a73e8aa; box-sizing: border-box; }
+  #toast { position: absolute; z-index: 1200; left: 50%; bottom: 34px; transform: translateX(-50%); background: #222e; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; max-width: min(360px, calc(100vw - 40px)); text-align: center; }
+  #toast[hidden] { display: none; }
   #info .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   button.min { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #ccc; background: #fff; font: 16px/1 system-ui, sans-serif; cursor: pointer; padding: 0; color: #333; }
   button.min:hover { border-color: #1f6b58; color: #1f6b58; }
@@ -57,6 +64,7 @@
   <div id="days"><button id="d-all" class="on">All days</button><button id="d-prev" aria-label="Previous day">&lsaquo;</button><input type="range" id="d-range" min="5" max="19" step="1" value="5" aria-label="Day of the trip"><button id="d-next" aria-label="Next day">&rsaquo;</button><div id="d-lbl"></div></div></div></div>
 <div id="map"></div>
 <div id="story" role="dialog" aria-label="Story" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <script>
 var LOCAL_MAPS = [
 { id: "foshan", tab: "Foshan", title: "Foshan & Shunde", dates: "Dec 5–7 · 3 people", city: "佛山",
@@ -381,6 +389,56 @@ var STORY_OF = {"Zumiao temple": "st-zumiao", "Lingnan Tiandi": "st-lingnan-tian
   add('Whole trip', () => map.fitBounds(all, {padding: [30, 30]}));
   LOCAL_MAPS.forEach(m => add(m.tab, () => map.fitBounds(L.latLngBounds(m.points.map(p => p.ll)), {padding: [30, 30], maxZoom: 14})));
   initDays(map, over, all);
+  // ----- my location (phone GPS) -----
+  const toast = document.getElementById('toast'); let toastT;
+  function say(t, ms) { toast.textContent = t; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toast.hidden = true; }, ms || 4000); }
+  let meDot = null, meAcc = null, watching = false, firstFix = true;
+  const LocCtl = L.Control.extend({ options: { position: 'topleft' },
+    onAdd: function () {
+      const c = L.DomUtil.create('div', 'leaflet-bar leaflet-control loc-btn');
+      const a = L.DomUtil.create('a', '', c); a.href = '#'; a.role = 'button'; a.innerHTML = '&#9678;';
+      a.title = 'Show my location'; a.setAttribute('aria-label', 'Show my location');
+      L.DomEvent.disableClickPropagation(c);
+      L.DomEvent.on(a, 'click', e => { L.DomEvent.preventDefault(e); toggleLoc(); });
+      this.box = c; return c;
+    } });
+  const locCtl = new LocCtl().addTo(map);
+  function stopLoc() {
+    map.stopLocate(); watching = false;
+    if (meDot) { map.removeLayer(meDot); map.removeLayer(meAcc); meDot = meAcc = null; }
+    locCtl.box.classList.remove('on', 'wait'); say('Location off', 1500);
+  }
+  function toggleLoc() {
+    if (!('geolocation' in navigator)) { say('This browser cannot share its location.'); return; }
+    if (watching) {
+      // on: first tap re-centres if you are off screen, otherwise turns it off
+      if (meDot && !map.getBounds().contains(meDot.getLatLng())) { map.setView(meDot.getLatLng(), Math.max(map.getZoom(), 15)); return; }
+      stopLoc(); return;
+    }
+    watching = true; firstFix = true; locCtl.box.classList.add('wait');
+    say('Finding your location… allow location access if the phone asks.', 6000);
+    map.locate({ watch: true, enableHighAccuracy: true, maximumAge: 10000, timeout: 30000, setView: false });
+  }
+  map.on('locationfound', e => {
+    if (!watching) return;
+    locCtl.box.classList.remove('wait'); locCtl.box.classList.add('on');
+    const acc = Math.round(e.accuracy);
+    if (!meDot) {
+      meAcc = L.circle(e.latlng, { radius: e.accuracy, color: '#1a73e8', weight: 1, fillColor: '#1a73e8', fillOpacity: 0.12, interactive: false }).addTo(map);
+      meDot = L.marker(e.latlng, { icon: L.divIcon({ className: 'me-dot', iconSize: [18, 18] }), zIndexOffset: 2000, keyboard: false })
+        .bindTooltip('You are here').addTo(map);
+    } else { meDot.setLatLng(e.latlng); meAcc.setLatLng(e.latlng).setRadius(e.accuracy); }
+    meDot.setTooltipContent('You are here · ±' + acc + ' m');
+    if (firstFix) { firstFix = false; map.setView(e.latlng, Math.max(map.getZoom(), 15)); say('You are here (±' + acc + ' m). Tap ◎ again to turn it off.', 3500); }
+  });
+  map.on('locationerror', e => {
+    if (!watching) return;
+    if (meDot && e.code === 3) return;          // a slow update while we already have a position
+    watching = false; map.stopLocate(); locCtl.box.classList.remove('on', 'wait');
+    say(e.code === 1 ? 'Location is blocked: allow it for this site in the browser settings, and turn on Location in the phone settings.'
+      : e.code === 3 ? 'No GPS fix yet. Try again outdoors or with Wi-Fi on.' : 'Location is not available right now.', 7000);
+  });
+
   // ----- minimise the info box and the layer list -----
   const info = document.getElementById('info'), infoBtn = document.getElementById('info-min');
   function setInfo(mini) {
